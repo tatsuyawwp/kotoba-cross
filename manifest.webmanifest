@@ -1,0 +1,17 @@
+{
+  "name": "Kotoba Cross: Japanese crossword for learners",
+  "short_name": "Kotoba Cross",
+  "description": "Learn JLPT words with crosswords: English clues and romaji first, then kana, then Japanese clues.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1f2a5c",
+  "lang": "en",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

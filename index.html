@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--artifact-head-->
+<title>Kotoba Cross</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<!--/artifact-head-->
+<meta name="description" content="Japanese crossword for learners: English clues and romaji first, then kana, then Japanese clues. JLPT N5 to N1.">
+<meta name="theme-color" content="#1f2a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<!--artifact-body-->
+<header class="bar">
+  <button class="brand" id="home-btn" type="button" aria-label="Home"><span class="mark">言</span> Kotoba Cross</button>
+  <span class="streak" id="streak" title="Days in a row"></span>
+</header>
+
+<main id="view-home" class="view">
+  <section class="intro">
+    <h1>Learn Japanese words<br>one square at a time</h1>
+    <p>Start with English clues and romaji. Move up to kana, then to clues in Japanese.</p>
+  </section>
+  <ol class="levels" id="levels"></ol>
+  <p class="foot">N5 words checked against a JLPT N5 list. Progress stays on this device.</p>
+</main>
+
+<main id="view-list" class="view" hidden>
+  <div class="head-row"><button class="link" type="button" data-go="home">← Levels</button><h2 id="list-title"></h2></div>
+  <div class="nums" id="nums"></div>
+</main>
+
+<main id="view-play" class="view play" hidden>
+  <div class="head-row">
+    <button class="link" type="button" id="back-btn">← Back</button>
+    <h2 id="play-title"></h2>
+  </div>
+  <button class="clue-bar" id="clue-bar" type="button" aria-live="polite">
+    <span class="clue-tag" id="clue-tag"></span>
+    <span class="clue-text" id="clue-text"></span>
+    <span class="clue-len" id="clue-len"></span>
+  </button>
+  <div class="grid-wrap"><div class="grid" id="grid" role="grid" aria-label="Crossword"></div></div>
+
+  <form class="romaji" id="romaji-form" autocomplete="off" hidden>
+    <label for="romaji-in" class="sr">Answer in romaji</label>
+    <input id="romaji-in" name="romaji" inputmode="latin" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type romaji, e.g. neko">
+    <output id="romaji-out" for="romaji-in"></output>
+    <button type="submit" class="go">Fill</button>
+    <p class="msg" id="romaji-msg" role="status"></p>
+  </form>
+
+  <div class="kbd" id="kbd" hidden></div>
+
+  <div class="tools">
+    <button type="button" id="hint-letter">Show a letter</button>
+    <button type="button" id="hint-word">Show the word</button>
+    <button type="button" id="check">Check</button>
+  </div>
+
+  <details class="clues" id="clues-box">
+    <summary>All clues</summary>
+    <div class="clue-cols"><div><h3>Across</h3><ol id="clues-A"></ol></div><div><h3>Down</h3><ol id="clues-D"></ol></div></div>
+  </details>
+</main>
+
+<div class="done" id="done" hidden>
+  <div class="done-card" role="dialog" aria-labelledby="done-h">
+    <h2 id="done-h">よくできました!</h2>
+    <p id="done-sub"></p>
+    <ul class="learned" id="learned"></ul>
+    <div class="done-actions">
+      <button type="button" id="next-btn" class="go">Next puzzle</button>
+      <button type="button" id="done-home" class="link">Levels</button>
+    </div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+<!--/artifact-body-->
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+</script>
+</body>
+</html>
