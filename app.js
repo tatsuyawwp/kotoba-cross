@@ -344,6 +344,8 @@
     if (S.daily) { var d = save.daily[l.id] || (save.daily[l.id] = []); if (d.indexOf(S.daily) < 0) d.push(S.daily); }
     delete save.open[S.openKey];
     store(); updateStreak();
+    // Anonymous count of finished puzzles (GoatCounter event; no personal data, silently skipped if blocked).
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "solved-" + l.id + (S.daily ? "-daily" : ""), title: "Puzzle solved", event: true }); } catch (e) {}
     var hinted = Object.keys(S.shown).length;
     $("done-sub").textContent = p.entries.length + " words" + (hinted ? ", " + hinted + " letters shown" : ", no hints") + ".";
     var ul = $("learned"); ul.innerHTML = "";
