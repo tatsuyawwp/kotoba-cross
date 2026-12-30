@@ -9,16 +9,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Outfit:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <!--/artifact-head-->
-<meta name="description" content="Free Japanese vocabulary crossword for JLPT N5 learners. Answer English clues in romaji, then kana, then read kanji words. 113 puzzles, a daily puzzle, no sign-up, no ads. Works on phones.">
+<meta name="description" content="Free Japanese vocabulary crossword for JLPT N5 learners. Answer English clues in romaji, then in kana, then read kanji. 113 puzzles, a daily puzzle, no sign-up, no ads. Works on phones.">
 <link rel="canonical" href="https://tatsuyawwp.github.io/kotoba-cross/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kotoba Cross">
 <meta property="og:title" content="Kotoba Cross: Free JLPT N5 Japanese Crossword">
 <meta property="og:description" content="Learn N5 Japanese words one square at a time: romaji, then kana, then kanji readings. Free, no sign-up, no ads.">
 <meta property="og:url" content="https://tatsuyawwp.github.io/kotoba-cross/">
-<meta property="og:image" content="https://tatsuyawwp.github.io/kotoba-cross/icon-512.png">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kotoba Cross","url":"https://tatsuyawwp.github.io/kotoba-cross/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":["en","ja"],"description":"Free Japanese vocabulary crossword for JLPT N5 learners: romaji, kana and kanji reading steps.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta property="og:image" content="https://tatsuyawwp.github.io/kotoba-cross/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small Japanese crossword: the clue cat, answered neko, becomes ねこ in the grid.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kotoba Cross","url":"https://tatsuyawwp.github.io/kotoba-cross/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":["en","ja"],"description":"Free Japanese vocabulary crossword for JLPT N5 learners: romaji, kana and kanji reading steps.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SNAPE & Co.","url":"https://snapeandco.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I can't read kana yet. Can I still play?","acceptedAnswer":{"@type":"Answer","text":"Yes. Step 1 uses English clues and romaji answers. Every square also shows its romaji, so you pick up kana as you play."}},{"@type":"Question","name":"What do I get for free?","acceptedAnswer":{"@type":"Answer","text":"Everything: 61 word puzzles to play in romaji or kana, 52 kanji puzzles, a daily puzzle for each step and a short warm-up. There is no sign-up and there are no ads."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, in the phone's browser. Your progress stays on that device."}},{"@type":"Question","name":"When should I move to the next step?","acceptedAnswer":{"@type":"Answer","text":"When you can finish a puzzle with only a few hints. Many puzzles repeat across steps, so you meet the same words again in kana."}},{"@type":"Question","name":"Is there a printable version?","acceptedAnswer":{"@type":"Answer","text":"Not for free. There is a paperback, Japanese Crossword Puzzles for JLPT N5, with 50 puzzles. It is sold on Amazon.com."}}]}</script>
 <meta name="theme-color" content="#1f2a5c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -33,21 +37,39 @@
 
 <main id="view-home" class="view">
   <section class="intro">
-    <h1>Learn Japanese words<br>one square at a time</h1>
-    <p>Start with English clues and romaji. Move up to kana, then to clues in Japanese.</p>
+    <h1>Learn beginner Japanese with small crosswords</h1>
+    <p>Get a clue in English, type the Japanese word in romaji, and watch it turn into kana. Free, no sign-up, no ads.</p>
+    <div class="sample" aria-hidden="true">
+      <div class="sample-clue"><span>1 Across</span>cat<i>neko</i></div>
+      <div class="sample-grid"><b class="hit">ね<small>ne</small></b><b class="hit">こ<small>ko</small></b><b class="void"></b><b class="void"></b><b class="void"></b><b class="void"></b><b class="void"></b><b>ん<small>n</small></b><b class="void"></b><b class="void"></b><b class="void"></b><b class="void"></b><b class="void"></b><b>に<small>ni</small></b><b>ほ<small>ho</small></b><b>ん<small>n</small></b><b>ご<small>go</small></b><b class="void"></b></div>
+    </div>
+    <button type="button" class="go start" id="start-btn">Loading…</button>
+    <p class="start-note" id="start-note"></p>
   </section>
-  <ol class="levels" id="levels"></ol>
+  <section aria-labelledby="steps-h">
+    <h2 class="sec" id="steps-h">Three steps with JLPT N5 words</h2>
+    <ol class="levels" id="levels"></ol>
+    <p class="soon">Steps 1 and 2 use the same 61 puzzles. N5 only for now, and no katakana words such as coffee yet.</p>
+  </section>
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 class="sec" id="faq-h">Questions</h2>
+    <details><summary>I can't read kana yet. Can I still play?</summary><p>Yes. Step 1 uses English clues and romaji answers. Every square also shows its romaji, so you pick up kana as you play.</p></details>
+    <details><summary>What do I get for free?</summary><p>Everything: 61 word puzzles to play in romaji or kana, 52 kanji puzzles, a daily puzzle for each step and a short warm-up. There is no sign-up and there are no ads.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes, in the phone's browser. Your progress stays on that device.</p></details>
+    <details><summary>When should I move to the next step?</summary><p>When you can finish a puzzle with only a few hints. Many puzzles repeat across steps, so you meet the same words again in kana.</p></details>
+    <details><summary>Is there a printable version?</summary><p>Not for free. There is a paperback, Japanese Crossword Puzzles for JLPT N5, with 50 puzzles. It is sold on Amazon.com.</p></details>
+  </section>
   <aside class="book" aria-labelledby="book-h">
     <p class="book-tag">Prefer pen and paper?</p>
     <h2 id="book-h">Japanese Crossword Puzzles for JLPT N5</h2>
     <p>50 N5 vocabulary crosswords to write in by hand: English clues, answers in hiragana and katakana, answer keys and a word list. Large 8.5 × 11 in pages. Made by the team behind Kotoba Cross.</p>
     <a class="book-link" href="https://www.amazon.com/dp/B0HV25Z5YC" target="_blank" rel="noopener">See the paperback on Amazon ↗</a>
   </aside>
-  <p class="foot">N5 words checked against a JLPT N5 list. Progress stays on this device. We count visits anonymously, with no cookies.</p>
+  <p class="foot">Progress stays on this device. We count visits anonymously, with no cookies.</p>
 </main>
 
 <main id="view-list" class="view" hidden>
-  <div class="head-row"><button class="link" type="button" data-go="home">← Levels</button><h2 id="list-title"></h2></div>
+  <div class="head-row"><button class="link" type="button" data-go="home">← Home</button><h2 id="list-title"></h2></div>
   <div class="nums" id="nums"></div>
 </main>
 
@@ -56,11 +78,13 @@
     <button class="link" type="button" id="back-btn">← Back</button>
     <h2 id="play-title"></h2>
   </div>
+  <ol class="coach" id="coach" hidden></ol>
   <button class="clue-bar" id="clue-bar" type="button" aria-live="polite">
     <span class="clue-tag" id="clue-tag"></span>
     <span class="clue-text" id="clue-text"></span>
     <span class="clue-len" id="clue-len"></span>
   </button>
+  <p class="msg" id="kana-msg" role="status" hidden></p>
   <div class="grid-wrap"><div class="grid" id="grid" role="grid" aria-label="Crossword"></div></div>
 
   <form class="romaji" id="romaji-form" autocomplete="off" hidden>
@@ -74,7 +98,7 @@
   <div class="kbd" id="kbd" hidden></div>
 
   <div class="tools">
-    <button type="button" id="hint-letter">Show a letter</button>
+    <button type="button" id="hint-letter">Show a kana</button>
     <button type="button" id="hint-word">Show the word</button>
     <button type="button" id="check">Check</button>
   </div>
@@ -87,12 +111,12 @@
 
 <div class="done" id="done" hidden>
   <div class="done-card" role="dialog" aria-labelledby="done-h">
-    <h2 id="done-h">よくできました!</h2>
+    <h2 id="done-h">Well done! <span lang="ja">よくできました</span></h2>
     <p id="done-sub"></p>
     <ul class="learned" id="learned"></ul>
     <div class="done-actions">
       <button type="button" id="next-btn" class="go">Next puzzle</button>
-      <button type="button" id="done-home" class="link">Levels</button>
+      <button type="button" id="done-home" class="link">Home</button>
     </div>
   </div>
 </div>

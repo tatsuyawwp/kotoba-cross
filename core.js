@@ -3,12 +3,13 @@
   "use strict";
 
   var LEVELS = [
+    { id: "n5-start", jlpt: "N5", warmup: true, set: "n5-start", input: "romaji", clue: "en", name: "Warm-up", ja: "れんしゅう", desc: "" },
     { id: "n5-romaji", jlpt: "N5", step: 1, set: "n5-en", input: "romaji", clue: "en",
-      name: "N5 · Romaji", ja: "ローマ字で答える", desc: "English clues. Type the answer in romaji; it turns into kana." },
+      name: "N5 · Romaji", ja: "ローマ字", desc: "Clues in English. Type romaji; it turns into kana." },
     { id: "n5-kana", jlpt: "N5", step: 2, set: "n5-en", input: "kana", clue: "en",
-      name: "N5 · Kana", ja: "かなで答える", desc: "English clues. Answer with the kana keyboard." },
+      name: "N5 · Kana", ja: "かな", desc: "The same words. Answer on a kana keyboard." },
     { id: "n5-kanji", jlpt: "N5", step: 3, set: "n5-kanji", input: "kana", clue: "ja",
-      name: "N5 · 漢字よみ", ja: "漢字を読んで答える", desc: "Japanese clues: read the kanji, answer in kana." },
+      name: "N5 · Kanji reading", ja: "漢字よみ", desc: "Clues in kanji. Answer how they are read, in kana." },
     { id: "n4", jlpt: "N4", locked: true, name: "N4", ja: "準備中", desc: "Coming soon" },
     { id: "n3", jlpt: "N3", locked: true, name: "N3", ja: "準備中", desc: "Coming soon" },
     { id: "n2", jlpt: "N2", locked: true, name: "N2", ja: "準備中", desc: "Coming soon" },
@@ -53,6 +54,8 @@
       if (ch === "n" && nx === "n") {
         out += "ん"; i += /[aiueoy]/.test(s[i + 2] || "") ? 1 : 2; continue;
       }
+      // shimbun, sampo: m before b or p is ん
+      if (ch === "m" && nx && /[bp]/.test(nx)) { out += "ん"; i++; continue; }
       // n before a consonant (not y) or at the end
       if (ch === "n" && (nx === undefined || (/[bcdfghjklmnpqrstvwxz]/.test(nx) && nx !== "n"))) {
         out += "ん"; i++; continue;
@@ -101,6 +104,7 @@
 
   // Whole-word romaji, used to show the answer after solving (e.g. ゆうびんきょく -> yuubinkyoku).
   function wordRomaji(kana) {
+    if (/^こん(にち|ばん)は$/.test(kana)) return kana === "こんにちは" ? "konnichiwa" : "konbanwa"; // は said "wa"
     var k = kataToHira(kana), out = "";
     for (var i = 0; i < k.length; i++) {
       var c = k[i], n = k[i + 1];
@@ -118,14 +122,36 @@
 
   // Romaji typed for a whole word -> kana for its squares. Particles and long vowels are forgiven:
   // "konnichiwa" fits こんにちは, "o" fits を, "oo"/"ou" both fit a long お.
-  var SWAP = { "わ": "は", "え": "へ", "お": "を", "ず": "づ", "じ": "ぢ" };
+  var WA = /^(こんにち|こんばん|では|それで)は?$/; // words whose は is said "wa"
+  var SWAP = { "お": "を", "ず": "づ", "じ": "ぢ" };
+  // "kinyoubi" reads as きにょうび letter by letter, but it is how most people write きんようび (kin'youbi).
+  function bare(s) {
+    return String(s || "").toLowerCase().replace(/[āâ]/g, "aa").replace(/[īî]/g, "ii").replace(/[ūû]/g, "uu")
+      .replace(/[ēê]/g, "ee").replace(/[ōô]/g, "ou").replace(/['’\s-]/g, "");
+  }
+  // The same word with every double letter and long o/u made single: obento = obentou, konichiwa = konnichiwa.
+  function squeeze(s) { return bare(s).replace(/ou/g, "o").replace(/oo/g, "o").replace(/uu/g, "u"); }
+  function squeezeAll(s) { return squeeze(s).replace(/([a-z])\1+/g, "$1").replace(/tch/g, "ch"); }
+  // "obento", "ryori", "suiyobi": long o/u left short, as most people write them. Not when it spells another word (koko / koukou).
+  function shortLong(input, answer, isWord) {
+    var a = kataToHira(answer), k = toKana(input);
+    return k.length < a.length && squeeze(input) === squeeze(wordRomaji(a)) && !(isWord && isWord(k));
+  }
+  // Why a typed word has the wrong number of kana, in words a beginner can read.
+  function lengthHelp(input, answer) {
+    var k = toKana(input), t = '"' + input.trim() + '"', n = answer.length;
+    if (/[a-z]/i.test(k)) return t + " can't be written in kana. Type the Japanese word, like neko for cat.";
+    if (squeezeAll(input) === squeezeAll(wordRomaji(answer))) return "Very close. Check double letters (nn, kk, tt) and long vowels (ou, uu, aa, ii, ee) in " + t + ".";
+    return t + " makes " + k.length + " kana. This word has " + n + ".";
+  }
   function fitRomaji(input, answer) {
     var k = toKana(input), a = kataToHira(answer);
     if (k === a) return k;
+    if (/ん[あいうえおやゆよ]/.test(a) && bare(input) === bare(wordRomaji(a))) return a;
     if (k.length === a.length) {
       var out = "";
       for (var i = 0; i < k.length; i++) {
-        if (k[i] === a[i] || SWAP[k[i]] === a[i] || ((k[i] === "お" || k[i] === "う") && (a[i] === "お" || a[i] === "う") && i > 0 && VOWEL[a[i - 1]] === "お")) out += a[i];
+        if (k[i] === a[i] || SWAP[k[i]] === a[i] || (k[i] === "わ" && a[i] === "は" && WA.test(a)) || (k[i] === "え" && a === "へ") || ((k[i] === "お" || k[i] === "う") && (a[i] === "お" || a[i] === "う") && i > 0 && VOWEL[a[i - 1]] === "お")) out += a[i];
         else out += k[i];
       }
       return out;
@@ -157,12 +183,23 @@
     return out;
   }
 
+  // Is the letter in one square right? Looks at the letter before it in both directions (for ー).
+  function cellOk(cells, k, typed) {
+    var cell = cells[k], left = cells[cell.r + "," + (cell.c - 1)], up = cells[(cell.r - 1) + "," + cell.c];
+    return cellMatches(typed[k], cell.ans, left && left.ans) || cellMatches(typed[k], cell.ans, up && up.ans);
+  }
   function isSolved(p, cells, typed) {
-    return Object.keys(cells).every(function (k) {
-      var cell = cells[k];
-      var prevKey = cell.r + "," + (cell.c - 1);
-      return cellMatches(typed[k], cell.ans, cells[prevKey] && cells[prevKey].ans);
-    });
+    return Object.keys(cells).every(function (k) { return cellOk(cells, k, typed); });
+  }
+
+  // Friendlier order than the file order: everyday words first, dates and counters last in each round.
+  var THEMES = ["Food & shopping", "Family & people", "Home & things", "School", "Nature", "Town", "Clothes", "Questions", "Adjectives", "Verbs", "Mix", "Time", "Numbers"];
+  function playOrder(set) {
+    function key(p) {
+      var m = /^(.*?)\s*(\d+)?$/.exec(p.title || ""), t = THEMES.indexOf(m[1]);
+      return (+m[2] || 0) * 100 + (t < 0 ? 50 : t);
+    }
+    return set.slice().sort(function (x, y) { return key(x) - key(y) || x.id - y.id; });
   }
 
   // Same puzzle for everyone on a given day (JST date string YYYY-MM-DD), different per level.
@@ -188,7 +225,7 @@
   }
 
   var api = { LEVELS: LEVELS, toKana: toKana, kataToHira: kataToHira, isKana: isKana, cellMatches: cellMatches,
-    romaOf: romaOf, fitRomaji: fitRomaji, wordRomaji: wordRomaji, buildGrid: buildGrid, wordCells: wordCells, isSolved: isSolved,
+    romaOf: romaOf, fitRomaji: fitRomaji, shortLong: shortLong, lengthHelp: lengthHelp, wordRomaji: wordRomaji, buildGrid: buildGrid, wordCells: wordCells, isSolved: isSolved, cellOk: cellOk, playOrder: playOrder,
     dailyIndex: dailyIndex, jstDate: jstDate, streak: streak };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.KC = api;
 })(this);
